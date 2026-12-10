@@ -1,0 +1,5 @@
+dist-sitio/
+.vercel/
+node_modules/
+.env
+.env.*
