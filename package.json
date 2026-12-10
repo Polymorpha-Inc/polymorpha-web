@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {"node": "24.x"},
   "scripts": {
     "build": "node scripts/build-sitio.mjs",
     "test": "node --test"

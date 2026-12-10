@@ -11,7 +11,7 @@ El portal de clientes y el módulo de vigilancia viven en otro repositorio, que 
 
 ## Probar antes de subir
 
-Usa Node 22 o posterior:
+Usa Node 24 (el mismo que usa Vercel):
 
 ```bash
 npm test
