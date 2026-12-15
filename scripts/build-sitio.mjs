@@ -13,7 +13,7 @@ const origen = join(raiz, 'public');
 const destino = resolve(process.argv[2] || join(raiz, 'dist-sitio'));
 export const SITIO = 'https://polymorpha.tech';
 
-const PAGINAS = ['index.html', 'tokens.css', 'site.css', 'site.js'];
+const PAGINAS = ['index.html', 'tokens.css', 'site.css', 'site.js', 'theme.js'];
 
 const errores = [];
 
@@ -36,7 +36,7 @@ await writeFile(join(destino, 'sitemap.xml'),
 // Revisión: toda referencia local de la página debe existir en el sitio armado.
 const html = await readFile(join(destino, 'index.html'), 'utf8');
 const css = (await Promise.all(['tokens.css', 'site.css'].map((a) => readFile(join(destino, a), 'utf8')))).join('\n');
-const js = await readFile(join(destino, 'site.js'), 'utf8');
+const js = (await Promise.all(['site.js', 'theme.js'].map((a) => readFile(join(destino, a), 'utf8')))).join('\n');
 const referencias = new Set([
   ...[...html.matchAll(/\b(?:href|src|poster)="(\/[^"#?]*)/g)].map((m) => m[1]),
   ...[...css.matchAll(/url\(["']?(\/[^"')?#]+)/g)].map((m) => m[1])
@@ -46,7 +46,7 @@ for (const ref of referencias) {
   const info = await stat(join(destino, archivo)).catch(() => null);
   if (!info?.isFile()) errores.push(`La página enlaza ${ref}, que no está en el sitio.`);
 }
-for (const [nombre, texto] of [['index.html', html], ['site.js', js]]) {
+for (const [nombre, texto] of [['index.html', html], ['site.js y theme.js', js]]) {
   if (/['"`]\/api\//.test(texto)) errores.push(`${nombre} usa /api/, que no existe en el sitio estático.`);
   if (/['"`]\/clientes/.test(texto)) errores.push(`${nombre} enlaza /clientes: el portal se publica aparte.`);
 }
